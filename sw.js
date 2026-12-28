@@ -1,4 +1,4 @@
-const V='mia-bdaca8462c',F=['./','index.html','jsqr.js','manifest.webmanifest','icona-192.png','icona-512.png'];
+const V='mia-ec24b18601',F=['./','index.html','jsqr.js','manifest.webmanifest','icona-192.png','icona-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mia-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin===location.origin&&e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('./')));return}
